@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🌸 Bloom — Send a Flower Card</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Google Fonts: Playfair Display + Lato -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════
+       BUILDER PAGE — shown by default
+  ════════════════════════════════════════ -->
+  <div id="builder-page" class="page">
+
+    <!-- Hero Header -->
+    <header class="hero">
+      <div class="petal petal-1">🌸</div>
+      <div class="petal petal-2">🌼</div>
+      <div class="petal petal-3">🌺</div>
+      <div class="petal petal-4">🌷</div>
+      <h1 class="logo">bloom</h1>
+      <p class="tagline">craft a flower card someone will treasure forever</p>
+    </header>
+
+    <!-- Main Builder -->
+    <main class="builder">
+
+      <!-- Step 1: Choose Flowers -->
+      <section class="step" id="step-flowers">
+        <div class="step-label">
+          <span class="step-num">01</span>
+          <h2>pick your blooms <span class="subtle">(up to 3)</span></h2>
+        </div>
+
+        <div class="flower-grid" id="flower-grid">
+          <!-- Flowers injected by JS -->
+        </div>
+
+        <!-- Warning if >3 selected -->
+        <div class="warning hidden" id="flower-warning">
+          🌿 Oh no! You can only pick 3 flowers at a time. Deselect one first!
+        </div>
+
+        <!-- Selected preview bar -->
+        <div class="selected-bar" id="selected-bar">
+          <span class="selected-label">selected:</span>
+          <div class="selected-flowers" id="selected-flowers-preview"></div>
+        </div>
+      </section>
+
+      <!-- Step 2: Card Color -->
+      <section class="step" id="step-color">
+        <div class="step-label">
+          <span class="step-num">02</span>
+          <h2>choose a card color</h2>
+        </div>
+
+        <div class="color-swatches" id="color-swatches">
+          <!-- Colors injected by JS -->
+        </div>
+
+        <!-- Live card preview -->
+        <div class="card-preview" id="card-preview">
+          <p class="card-preview-text">your card will look like this ✨</p>
+        </div>
+      </section>
+
+      <!-- Step 3: Letter -->
+      <section class="step" id="step-letter">
+        <div class="step-label">
+          <span class="step-num">03</span>
+          <h2>write your letter</h2>
+        </div>
+
+        <textarea
+          id="letter-input"
+          placeholder="Dear friend, I picked these flowers just for you…"
+          maxlength="1000"
+        ></textarea>
+        <div class="char-count"><span id="char-current">0</span> / 1000</div>
+        <div class="warning hidden" id="letter-warning">
+          🌱 Please write at least 10 characters so your card feels personal!
+        </div>
+      </section>
+
+      <!-- Submit -->
+      <section class="step step-submit">
+        <button class="btn-create" id="btn-create" onclick="createCard()">
+          <span>🌸 Create My Flower Card</span>
+        </button>
+      </section>
+
+      <!-- Share Link Output -->
+      <section class="share-box hidden" id="share-box">
+        <h3>🎉 Your card is ready!</h3>
+        <p>Copy this link and share it with someone special:</p>
+        <div class="link-row">
+          <input type="text" id="share-link-input" readonly />
+          <button class="btn-copy" id="btn-copy" onclick="copyLink()">copy</button>
+        </div>
+        <button class="btn-view" onclick="viewCard()">preview my card →</button>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      made with 🌷 &amp; pure frontend magic
+    </footer>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════
+       VIEW PAGE — shown when ?data= present
+  ════════════════════════════════════════ -->
+  <div id="view-page" class="page hidden">
+
+    <header class="view-hero">
+      <a href="index.html" class="back-link">← make your own</a>
+      <h1 class="logo">bloom</h1>
+    </header>
+
+    <!-- The actual rendered card -->
+    <div class="view-card-wrapper">
+      <div class="view-card" id="view-card">
+
+        <div class="view-flowers" id="view-flowers"></div>
+
+        <div class="view-divider"></div>
+
+        <div class="view-letter" id="view-letter"></div>
+
+        <div class="view-footer-row">
+          <span class="view-stamp">🌸 sent with bloom</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="view-actions">
+      <a href="index.html" class="btn-create" style="text-decoration:none; display:inline-block;">
+        🌷 Send Your Own Card
+      </a>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
